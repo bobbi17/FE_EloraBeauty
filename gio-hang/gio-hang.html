@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELORA | Giỏ Hàng - Mỹ Phẩm Botanic Cao Cấp</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/chung.css">
+    <link rel="stylesheet" href="gio-hang.css">
+</head>
+<body class="font-body text-text-soft antialiased ethereal-bg overflow-x-hidden">
+    <!-- Header - Trang Giỏ Hàng -->
+<header class="sticky top-0 z-50 bg-white/60 backdrop-blur-xl border-b border-primary/30 px-6 lg:px-20 py-5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center gap-16">
+            <a class="flex items-center gap-2 group" href="../trang-chu/trang-chu.html">
+                <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                <h1 class="text-3xl font-display font-medium tracking-[0.15em] text-text-soft">ELORA</h1>
+            </a>
+            
+            <!-- Navigation Desktop -->
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../trang-chu/trang-chu.html">Trang chủ</a>
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../danh-sach-san-pham/danh-sach-san-pham.html">Sản phẩm</a>
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../gioi-thieu/gioi-thieu.html">Về Elora</a>
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../lien-he/lien-he.html">Liên hệ</a>
+            </nav>
+        </div>
+
+        <!-- Header Right -->
+        <div class="flex items-center gap-4">
+            <!-- Search Box -->
+            <div class="hidden sm:flex items-center bg-primary/20 rounded-full px-5 py-2">
+                <span class="material-symbols-outlined text-accent text-lg">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-xs w-28 placeholder:text-text-soft/50" placeholder="Tìm kiếm..." type="text" id="searchInput">
+            </div>
+            
+            <!-- User Menu / Login Button -->
+            <div class="relative" id="userMenu">
+                <button class="flex items-center gap-2 p-2 hover:bg-primary/30 rounded-full transition-all" id="userMenuButton">
+                    <span class="material-symbols-outlined text-text-soft" id="userIcon">account_circle</span>
+                    <span class="hidden md:inline text-sm font-medium cursor-pointer" id="userNameDisplay" onclick="window.location.href='../dang-nhap/dang-nhap.html'">Đăng nhập</span>
+                </button>
+                
+                <!-- Dropdown Menu - Chỉ hiện khi đã đăng nhập -->
+                <div class="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-primary/30 hidden z-50" id="userDropdown"></div>
+            </div>
+            
+            <!-- Cart Button -->
+            <button class="p-2 hover:bg-primary/30 rounded-full transition-all relative" id="cartButton" onclick="handleCartClick()">
+                <span class="material-symbols-outlined text-text-soft">shopping_basket</span>
+                <span class="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full" id="cartNotification"></span>
+            </button>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden p-2" id="menuButton">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="hidden md:hidden mt-4 pb-4" id="mobileMenu">
+        <nav class="flex flex-col gap-4">
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../trang-chu/trang-chu.html">Trang chủ</a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../danh-sach-san-pham/danh-sach-san-pham.html">Sản phẩm</a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../gioi-thieu/gioi-thieu.html">Về Elora</a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../lien-he/lien-he.html">Liên hệ</a>   
+            <hr class="border-primary/30 my-2">
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../dang-nhap/dang-nhap.html">
+                <span class="material-symbols-outlined text-sm align-middle mr-2">login</span>
+                Đăng nhập
+            </a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../dang-ky/dang-ky.html">
+                <span class="material-symbols-outlined text-sm align-middle mr-2">person_add</span>
+                Đăng ký
+            </a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../theo-doi-don-hang/theo-doi-don-hang.html">
+                <span class="material-symbols-outlined text-sm align-middle mr-2">receipt</span>
+                Đơn hàng của tôi
+            </a>
+        </nav>
+    </div>
+</header>
+
+        <!-- Main Content -->
+        <main class="flex-1">
+            <!-- Page Header -->
+            <section class="relative px-6 lg:px-20 py-16 lg:py-20 overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full">
+                    <div class="absolute top-20 right-20 w-64 h-64 bg-primary/10 rounded-full blur-[80px]"></div>
+                    <div class="absolute bottom-10 left-10 w-72 h-72 bg-accent/5 rounded-full blur-[100px]"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto relative z-10">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="h-[1px] w-8 bg-accent"></span>
+                            <span class="text-accent font-medium tracking-[0.3em] text-[10px] uppercase">Giỏ hàng</span>
+                            <span class="h-[1px] w-8 bg-accent"></span>
+                        </div>
+                        <h1 class="text-6xl lg:text-7xl font-display leading-tight text-text-soft mb-6">
+                            Giỏ hàng <span class="font-script text-accent">của bạn</span>
+                        </h1>
+                        <p class="text-lg font-light text-text-soft/70 max-w-2xl leading-relaxed" id="cartStatus">
+                            Kiểm tra và cập nhật giỏ hàng của bạn trước khi thanh toán
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cart Content -->
+            <section class="px-6 lg:px-20 pb-24">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Loading State -->
+                    <div class="hidden text-center py-20" id="loadingState">
+                        <div class="loading-spinner mx-auto mb-4"></div>
+                        <p class="text-text-soft/60 font-light">Đang tải giỏ hàng...</p>
+                    </div>
+
+                    <!-- Empty Cart State -->
+                    <div class="hidden text-center py-20" id="emptyCartState">
+                        <div class="relative inline-block mb-8">
+                            <span class="material-symbols-outlined text-8xl text-accent/20">shopping_cart</span>
+                            <span class="absolute -top-2 -right-2 w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center animate-pulse">
+                                <span class="material-symbols-outlined text-accent">flutter_dash</span>
+                            </span>
+                        </div>
+                        <h3 class="text-3xl font-display mb-4">Giỏ hàng trống</h3>
+                        <p class="text-text-soft/60 font-light mb-8 max-w-md mx-auto">
+                            Bạn chưa có sản phẩm nào trong giỏ hàng. Hãy khám phá bộ sưu tập của chúng tôi để tìm những sản phẩm phù hợp.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a href="../danh-sach-san-pham/danh-sach-san-pham.html" class="bg-accent hover:bg-accent/80 text-white font-medium px-10 py-4 rounded-full transition-all shadow-xl shadow-accent/20 text-xs tracking-[0.2em] uppercase">
+                                Tiếp tục mua sắm
+                            </a>
+                            <a href="#" class="border border-accent/30 hover:bg-primary/20 text-text-soft font-medium px-10 py-4 rounded-full transition-all text-xs tracking-[0.2em] uppercase">
+                                Xem sản phẩm yêu thích
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cart With Items -->
+                    <div class="hidden" id="cartWithItems">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <!-- Cart Items List -->
+                            <div class="lg:col-span-2">
+                                <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-6 border border-primary/30">
+                                    <!-- Cart Header -->
+                                    <div class="flex items-center justify-between pb-6 border-b border-primary/30">
+                                        <h3 class="font-display text-2xl">
+                                            Sản phẩm trong giỏ (<span id="cartItemsCount">0</span>)
+                                        </h3>
+                                        <button class="text-sm text-text-soft/40 hover:text-accent transition-colors flex items-center gap-2" id="clearCartBtn">
+                                            <span class="material-symbols-outlined text-lg">delete_sweep</span>
+                                            Xóa tất cả
+                                        </button>
+                                    </div>
+
+                                    <!-- Cart Items Container -->
+                                    <div class="divide-y divide-primary/30" id="cartItemsContainer"></div>
+
+                                    <!-- Cart Notes -->
+                                    <div class="mt-6 pt-6 border-t border-primary/30">
+                                        <div class="flex items-start gap-3">
+                                            <span class="material-symbols-outlined text-accent">edit_note</span>
+                                            <div class="flex-1">
+                                                <label for="cartNotes" class="block text-sm font-medium mb-2">Ghi chú cho đơn hàng</label>
+                                                <textarea id="cartNotes" rows="2" class="w-full px-4 py-3 bg-white/80 border border-primary/30 rounded-xl focus:ring-1 focus:ring-accent text-sm" placeholder="Ví dụ: Gói quà tặng, ghi chú giao hàng..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Continue Shopping -->
+                                <div class="mt-6 flex items-center gap-4">
+                                    <a href="../danh-sach-san-pham/danh-sach-san-pham.html" class="flex items-center gap-2 text-sm hover:text-accent transition-colors group">
+                                        <span class="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                                        Tiếp tục mua sắm
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Order Summary -->
+                            <div class="lg:col-span-1">
+                                <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-6 border border-primary/30 sticky top-28">
+                                    <h3 class="font-display text-2xl mb-6">Tổng đơn hàng</h3>
+
+                                    <!-- Summary Details -->
+                                    <div class="space-y-4 mb-6">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-text-soft/60">Tạm tính</span>
+                                            <span class="font-medium" id="subtotal">0₫</span>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-text-soft/60">Phí vận chuyển</span>
+                                            <span class="font-medium" id="shippingFee">30.000₫</span>
+                                        </div>
+                                        <div class="flex items-center justify-between" id="discountRow">
+                                            <span class="text-text-soft/60">Giảm giá</span>
+                                            <span class="font-medium text-accent" id="discount">-0₫</span>
+                                        </div>
+                                        <div class="border-t border-primary/30 pt-4">
+                                            <div class="flex items-center justify-between text-lg">
+                                                <span class="font-display">Tổng cộng</span>
+                                                <span class="font-display text-2xl text-accent" id="total">0₫</span>
+                                            </div>
+                                            <p class="text-xs text-text-soft/40 mt-2" id="taxInfo">(Đã bao gồm VAT nếu có)</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Promo Code -->
+                                    <div class="mb-6">
+                                        <div class="flex gap-2">
+                                            <input type="text" id="promoCode" placeholder="Mã giảm giá" class="flex-1 px-4 py-3 bg-white/80 border border-primary/30 rounded-full text-sm focus:ring-1 focus:ring-accent">
+                                            <button class="px-6 py-3 bg-primary/30 hover:bg-accent/30 text-text-soft rounded-full transition-all text-sm font-medium" id="applyPromoBtn">
+                                                Áp dụng
+                                            </button>
+                                        </div>
+                                        <div class="hidden mt-3 p-3 bg-green-50 text-green-600 text-sm rounded-lg" id="promoSuccess">
+                                            <span class="material-symbols-outlined text-sm align-middle mr-1">check_circle</span>
+                                            Mã giảm giá đã được áp dụng!
+                                        </div>
+                                        <div class="hidden mt-3 p-3 bg-red-50 text-red-500 text-sm rounded-lg" id="promoError">
+                                            <span class="material-symbols-outlined text-sm align-middle mr-1">error</span>
+                                            Mã giảm giá không hợp lệ!
+                                        </div>
+                                    </div>
+
+                                    <!-- Checkout Button -->
+                                        <button class="w-full bg-rose-300 hover:bg-rose-400 text-white font-medium py-4 rounded-full transition-all shadow-lg text-xs tracking-[0.2em] uppercase mb-4" id="checkoutBtn">
+                                        Tiến hành thanh toán
+                                        </button>
+
+
+                                    <!-- Payment Methods -->
+                                    <div class="text-center">
+                                        <p class="text-xs text-text-soft/40 mb-3">Thanh toán qua</p>
+                                        <div class="flex justify-center gap-3">
+                                            <img src="https://cdn-icons-png.flaticon.com/128/196/196578.png" alt="Visa" class="h-6 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
+                                            <img src="https://cdn-icons-png.flaticon.com/128/196/196561.png" alt="Mastercard" class="h-6 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
+                                            <img src="https://cdn-icons-png.flaticon.com/128/349/349221.png" alt="Paypal" class="h-6 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
+                                            <img src="../assets/images/momo.png" alt="Momo" class="h-6 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Suggested Products -->
+            <section class="px-6 lg:px-20 py-20 bg-primary/5">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                        <div class="space-y-4">
+                            <h3 class="text-4xl lg:text-5xl font-display tracking-tight text-text-soft">Có thể bạn cũng thích</h3>
+                            <p class="text-text-soft/60 font-light max-w-sm">Những sản phẩm được yêu thích nhất từ bộ sưu tập của chúng tôi.</p>
+                        </div>
+                        <a class="text-[10px] font-bold text-accent tracking-[0.2em] uppercase flex items-center gap-2 group border-b border-accent/20 pb-1" href="../danh-sach-san-pham/danh-sach-san-pham.html">
+                            Xem tất cả <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">east</span>
+                        </a>
+                    </div>
+
+                    <!-- Suggested Products Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="suggestedProducts"></div>
+                </div>
+            </section>
+        </main>
+
+         <!-- Footer -->
+        <footer class="bg-[#2D2124] text-white/90 py-24 px-6 lg:px-20 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+            
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+                    <!-- Brand Info -->
+                    <div class="space-y-8">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                            <h2 class="text-3xl font-display tracking-[0.1em]">ELORA</h2>
+                        </div>
+                        <p class="text-white/60 text-sm leading-relaxed font-light">
+                            Phân phối mỹ phẩm chính hãng, đồng hành cùng vẻ đẹp tự nhiên của bạn.
+                        </p>
+                        <div class="flex gap-5">
+                            <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-500" href="#">
+                                <span class="material-symbols-outlined text-lg">language</span>
+                            </a>
+                            <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-500" href="#">
+                                <span class="material-symbols-outlined text-lg">photo_camera</span>
+                            </a>
+                            <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-500" href="#">
+                                <span class="material-symbols-outlined text-lg">play_circle</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-medium mb-3 tracking-[0.2em] uppercase text-[10px] text-accent">Liên hệ</h4>
+                            <p class="text-white/50 text-[13px] font-light">Email: hello@elora.vn</p>
+                            <p class="text-white/50 text-[13px] font-light">Hotline: 1900 1234</p>
+                            <p class="text-white/50 text-[13px] font-light">Địa chỉ: 123 Văn Quán, Hà Đông, TP. Hà Nội</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium mb-3 tracking-[0.2em] uppercase text-[10px] text-accent">Giờ làm việc</h4>
+                            <p class="text-white/50 text-[13px] font-light">Thứ 2 - Thứ 6: 8:30 - 18:30</p>
+                            <p class="text-white/50 text-[13px] font-light">Thứ 7: 9:00 - 17:00</p>
+                        </div>
+                    </div>
+
+                    <!-- Support -->
+                    <div>
+                        <h4 class="font-medium mb-8 tracking-[0.2em] uppercase text-[10px] text-accent">Hỗ trợ</h4>
+                        <ul class="space-y-5 text-[13px] font-light text-white/50">
+                            <li><a class="hover:text-accent transition-colors" href="#">Chăm sóc khách hàng</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="#">Vận chuyển & Đổi trả</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="../gioi-thieu/gioi-thieu.html">Giới thiệu</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="../lien-he/lien-he.html">Liên hệ</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="font-medium mb-3 tracking-[0.2em] uppercase text-[10px] text-accent">Nhận thông tin</h4>
+                            <p class="text-white/50 text-[13px] font-light">Đăng ký để nhận thông tin về sản phẩm mới, ưu đãi và bí quyết chăm sóc da từ Elora.</p>
+                        </div>
+                        <form class="space-y-4" id="newsletterForm">
+                            <div class="relative">
+                                <input class="bg-white/5 border-b border-white/20 border-t-0 border-x-0 rounded-none w-full px-0 py-3 text-sm focus:ring-0 focus:border-accent text-white placeholder:text-white/20" 
+                                       placeholder="Email của bạn" 
+                                       type="email"
+                                       id="newsletterEmail"
+                                       required>
+                            </div>
+                            <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white font-medium py-4 rounded-full text-[10px] tracking-[0.3em] uppercase transition-all shadow-lg shadow-black/20">
+                                Đăng ký
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] text-white/30 uppercase tracking-[0.3em]">
+                    <p>© 2026 ELORA BEAUTY. Nâng niu vẻ đẹp tự nhiên.</p>
+                    <div class="flex gap-8">
+                        <a class="hover:text-white transition-colors" href="#">Chính sách</a>
+                        <a class="hover:text-white transition-colors" href="#">Điều khoản</a>
+                        <a class="hover:text-white transition-colors" href="#">Cookie</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Remove Item Confirmation Modal -->
+    <div class="modal-overlay hidden" id="removeConfirmModal">
+        <div class="modal-content p-8 max-w-md">
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-6">
+                    <span class="material-symbols-outlined text-4xl text-accent">delete</span>
+                </div>
+                <h3 class="text-2xl font-display mb-4">Xóa sản phẩm?</h3>
+                <p class="text-text-soft/60 mb-8" id="removeConfirmText">Bạn có chắc muốn xóa sản phẩm này khỏi giỏ hàng?</p>
+                <div class="flex gap-4">
+                    <button class="flex-1 border border-accent/30 hover:bg-primary/20 text-text-soft font-medium py-3 rounded-full transition-all text-xs tracking-[0.2em] uppercase" onclick="closeRemoveModal()">
+                        Hủy
+                    </button>
+                    <button class="flex-1 bg-accent hover:bg-accent/80 text-white font-medium py-3 rounded-full transition-all text-xs tracking-[0.2em] uppercase" id="confirmRemoveBtn">
+                        Xóa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clear Cart Confirmation Modal -->
+    <div class="modal-overlay hidden" id="clearCartModal">
+        <div class="modal-content p-8 max-w-md">
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-6">
+                    <span class="material-symbols-outlined text-4xl text-accent">delete_sweep</span>
+                </div>
+                <h3 class="text-2xl font-display mb-4">Xóa tất cả sản phẩm?</h3>
+                <p class="text-text-soft/60 mb-8">Bạn có chắc muốn xóa toàn bộ giỏ hàng?</p>
+                <div class="flex gap-4">
+                    <button class="flex-1 border border-accent/30 hover:bg-primary/20 text-text-soft font-medium py-3 rounded-full transition-all text-xs tracking-[0.2em] uppercase" onclick="closeClearModal()">
+                        Hủy
+                    </button>
+                    <button class="flex-1 bg-accent hover:bg-accent/80 text-white font-medium py-3 rounded-full transition-all text-xs tracking-[0.2em] uppercase" id="confirmClearBtn">
+                        Xóa tất cả
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+    <script src="gio-hang.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
